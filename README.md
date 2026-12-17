@@ -64,7 +64,7 @@ Node 24 is required (`.nvmrc`). Appium and the UiAutomator2 driver are project d
 | `EMULATOR_HOST` | `10.0.2.2`, the emulator's address for the test machine |
 | `PROXY_PORT` | `8100` |
 
-CI builds the app from its repo, starts the switch in Docker and runs every spec on an API 35 emulator, on each push and nightly at 06:00 UTC. Screenshots and page sources of failed tests are uploaded.
+CI builds the app from its repo, starts the switch in Docker and runs every spec on an API 35 emulator, on each push and nightly at 06:00 UTC. Screenshots and page sources of failed tests are uploaded. On CI a spec file that fails is run once more in a new session, because the emulator's adb link has dropped mid-run there; the log shows any retry.
 
 ## Layout
 

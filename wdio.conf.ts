@@ -17,6 +17,9 @@ export const config: WebdriverIO.Config = {
   specs: order.map((name) => path.join(root, `test/specs/${name}.spec.ts`)),
   // One emulator, so one spec at a time.
   maxInstances: 1,
+  // On CI the emulator's adb link has dropped mid-spec, taking Appium's server with it. A spec that
+  // fails is run once more in a new session; the report shows the retry.
+  specFileRetries: process.env.CI ? 1 : 0,
   capabilities: [
     {
       platformName: 'Android',
@@ -28,6 +31,9 @@ export const config: WebdriverIO.Config = {
       'appium:noReset': true,
       'appium:disableWindowAnimation': true,
       'appium:newCommandTimeout': 300,
+      // CI emulators run without a GPU and start slowly.
+      'appium:uiautomator2ServerLaunchTimeout': 90_000,
+      'appium:adbExecTimeout': 60_000,
     },
   ],
   services: [['appium', { args: { log: path.join(logs, 'appium.log') }, appiumStartTimeout: 60_000 }]],
